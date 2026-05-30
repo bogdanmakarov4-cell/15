@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>FamilyTrip — семейные путешествия с комфортом</title>
+    <!-- Google Fonts + Font Awesome + AOS -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FEF9E6;
+            color: #2B3B2B;
+            scroll-behavior: smooth;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #F4A261;
+            color: white;
+            font-weight: 600;
+            padding: 14px 32px;
+            border-radius: 60px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 4px 12px rgba(244, 162, 97, 0.3);
+        }
+        .btn:hover {
+            background-color: #E76F51;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(231, 111, 81, 0.4);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #F4A261;
+            color: #F4A261;
+            box-shadow: none;
+        }
+        .btn-outline:hover {
+            background-color: #F4A261;
+            color: white;
+        }
+        .hero .btn-outline {
+            border-color: white;
+            color: white;
+            background: rgba(255,255,255,0.15);
+        }
+        .hero .btn-outline:hover {
+            background: white;
+            color: #F4A261;
+            border-color: white;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(43, 59, 43, 0.85), rgba(244, 162, 97, 0.8)), url('https://placehold.co/1920x1080/6c8b6b/white?text=Family+Travel+with+Kids') center/cover no-repeat;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+        }
+        .hero-content {
+            max-width: 700px;
+            color: white;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.92;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Секции */
+        section {
+            padding: 80px 0;
+        }
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 48px;
+            color: #D36B2C;
+        }
+        .section-sub {
+            text-align: center;
+            max-width: 700px;
+            margin: -30px auto 50px;
+            color: #7F6B4B;
+            font-size: 1.1rem;
+        }
+
+        /* Карточки */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 30px;
+        }
+        .feature-card {
+            background: white;
+            padding: 32px 24px;
+            border-radius: 32px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            text-align: center;
+            border: 1px solid #FFE2CC;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 35px -10px rgba(244, 162, 97, 0.25);
+            border-color: #FBC4A0;
+        }
+        .feature-icon {
+            font-size: 2.6rem;
+            color: #F4A261;
+            margin-bottom: 20px;
+        }
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: #D36B2C;
+        }
+
+        /* Путь от А к Б */
+        .journey {
+            background: #FFF3E6;
+        }
+        .journey-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        .journey-item {
+            flex: 1;
+            min-width: 220px;
+            background: white;
+            padding: 28px;
+            border-radius: 28px;
+            text-align: center;
+        }
+        .journey-item i {
+            font-size: 2rem;
+            color: #F4A261;
+            margin-bottom: 15px;
+        }
+
+        /* Преимущества */
+        .advantages {
+            background: #ffffff;
+        }
+        .adv-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        .adv-item {
+            flex: 1;
+            min-width: 240px;
+            background: #FEF6EB;
+            padding: 28px;
+            border-radius: 28px;
+            text-align: center;
+            transition: 0.2s;
+        }
+        .adv-item:hover {
+            background: #FFEBD9;
+        }
+
+        /* Отзывы */
+        .reviews {
+            background: #FEFBF5;
+        }
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .review {
+            background: white;
+            padding: 28px;
+            border-radius: 32px;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+        }
+        .review:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 24px rgba(244, 162, 97, 0.12);
+        }
+        .review p {
+            font-style: italic;
+            margin-bottom: 16px;
+            color: #2B3B2B;
+        }
+        .review-author {
+            font-weight: 700;
+            color: #F4A261;
+        }
+        .stars {
+            color: #FBBF24;
+            margin-bottom: 12px;
+        }
+
+        /* FAQ */
+        .faq-item {
+            background: white;
+            border-radius: 24px;
+            margin-bottom: 16px;
+            padding: 0 24px;
+            border: 1px solid #FFE2CC;
+            cursor: pointer;
+        }
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #D36B2C;
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease;
+            color: #7F6B4B;
+            padding-right: 20px;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 320px;
+            padding-bottom: 20px;
+        }
+
+        /* Цена */
+        .pricing {
+            background: linear-gradient(120deg, #FFEBD9 0%, #ffffff 100%);
+            text-align: center;
+        }
+        .price-card {
+            max-width: 520px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 48px;
+            padding: 48px 32px;
+            box-shadow: 0 25px 40px -12px rgba(0,0,0,0.12);
+        }
+        .price {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #F4A261;
+        }
+        .price small {
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        /* Футер + стрелка */
+        footer {
+            background: #2B3B2B;
+            color: #EBD1B4;
+            padding: 48px 0 24px;
+            text-align: center;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        .footer-links a {
+            color: #F6D5B0;
+            text-decoration: none;
+        }
+        .footer-links a:hover {
+            color: #F4A261;
+        }
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #F4A261;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 99;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .scroll-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .scroll-top:hover {
+            background: #E76F51;
+        }
+
+        /* Навигация */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(254, 249, 230, 0.96);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            padding: 16px 0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: #D36B2C;
+        }
+        .logo i {
+            color: #F4A261;
+        }
+        .nav-menu {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-menu a {
+            text-decoration: none;
+            color: #5C4B3A;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .nav-menu a:hover {
+            color: #F4A261;
+        }
+        .menu-icon {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #D36B2C;
+        }
+        @media (max-width: 768px) {
+            .menu-icon {
+                display: block;
+            }
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: #FFFFF0;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                padding: 30px 0;
+                gap: 24px;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            }
+            .nav-menu.active {
+                left: 0;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .btn {
+                padding: 10px 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container nav-container">
+        <div class="logo"><i class="fas fa-baby-carriage"></i> FamilyTrip</div>
+        <div class="menu-icon" id="menuIcon">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#about">О нас</a></li>
+            <li><a href="#features">Функции</a></li>
+            <li><a href="#advantages">Преимущества</a></li>
+            <li><a href="#reviews">Отзывы</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#pricing">Цена</a></li>
+            <li><a href="app.html" target="_blank">Приложение</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content" data-aos="fade-up">
+            <h1>Путешествуйте с детьми <br>без стресса</h1>
+            <p>FamilyTrip — умный планировщик семейных поездок. Подбираем маршруты, отели, кафе и развлечения с учётом возраста детей, их здоровья и вашего бюджета.</p>
+            <div class="hero-buttons">
+                <a href="#about" class="btn">Узнать больше <i class="fas fa-arrow-right"></i></a>
+                <a href="app.html" class="btn btn-outline" target="_blank">Открыть приложение <i class="fas fa-external-link-alt"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Краткое описание -->
+<section id="about">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">Путешествия, которые нравятся всем</div>
+        <div class="section-sub" data-aos="fade-up">FamilyTrip анализирует возраст, интересы и особенности здоровья каждого члена семьи. Готовые маршруты, карта детских мест и трекер здоровья — чтобы вы отдыхали, а не решали проблемы.</div>
+        <div data-aos="fade-up" style="text-align: center;">
+            <i class="fas fa-tree" style="font-size: 3rem; color:#F4A261;"></i>
+            <i class="fas fa-hotel" style="font-size: 3rem; color:#F4A261; margin: 0 15px;"></i>
+            <i class="fas fa-ice-cream" style="font-size: 3rem; color:#F4A261;"></i>
+            <p style="max-width:600px; margin:20px auto;">Более 150 000 семей выбрали FamilyTrip. Откройте мир вместе!</p>
+        </div>
+    </div>
+</section>
+
+<!-- Путь от А к Б -->
+<section class="journey">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">От хаоса до счастливых воспоминаний</div>
+        <div class="journey-grid">
+            <div class="journey-item" data-aos="zoom-in">
+                <i class="fas fa-suitcase-rolling"></i>
+                <h3>Не знаете, что взять</h3>
+                <p>→ Чек-листы для детей от 0 до 17 лет</p>
+            </div>
+            <div class="journey-item" data-aos="zoom-in" data-aos-delay="100">
+                <i class="fas fa-utensils"></i>
+                <h3>Нет детского меню / аллергия</h3>
+                <p>→ Рестораны с диет-столами и гипоаллергенными зонами</p>
+            </div>
+            <div class="journey-item" data-aos="zoom-in" data-aos-delay="200">
+                <i class="fas fa-first-aid"></i>
+                <h3>Ребёнок заболел в поездке</h3>
+                <p>→ Карта педиатров и аптек 24/7</p>
+            </div>
+            <div class="journey-item" data-aos="zoom-in" data-aos-delay="300">
+                <i class="fas fa-child"></i>
+                <h3>Особые потребности (РАС, СДВГ)</h3>
+                <p>→ Отели с сенсорными комнатами, тихие часы в музеях</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Карточки функционала -->
+<section id="features">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">Ключевые возможности</div>
+        <div class="features-grid">
+            <div class="feature-card" data-aos="flip-left">
+                <div class="feature-icon"><i class="fas fa-map-marked-alt"></i></div>
+                <h3>Умные маршруты</h3>
+                <p>Готовые поездки с учётом колясок, сна, прививок и даже погоды. Запасные варианты на случай дождя.</p>
+            </div>
+            <div class="feature-card" data-aos="flip-left" data-aos-delay="100">
+                <div class="feature-icon"><i class="fas fa-allergies"></i></div>
+                <h3>Трекер здоровья</h3>
+                <p>Аллергии, астма, лекарства — важная информация всегда под рукой. Напоминания о приёме препаратов.</p>
+            </div>
+            <div class="feature-card" data-aos="flip-left" data-aos-delay="200">
+                <div class="feature-icon"><i class="fas fa-gamepad"></i></div>
+                <h3>Челленджи в дороге</h3>
+                <p>Игры и квизы для детей, чтобы перелёт или поездка прошли незаметно. Экран доступен офлайн.</p>
+            </div>
+            <div class="feature-card" data-aos="flip-left" data-aos-delay="300">
+                <div class="feature-icon"><i class="fas fa-wheelchair"></i></div>
+                <h3>Инклюзивные фильтры</h3>
+                <p>Отели с пандусами, музеи с жестовым переводом, авиакомпании с поддержкой особых нужд.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Преимущества и отличия -->
+<section id="advantages" class="advantages">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">Почему FamilyTrip лучше обычных тревел-приложений</div>
+        <div class="adv-list">
+            <div class="adv-item" data-aos="fade-right">
+                <i class="fas fa-robot fa-2x" style="color:#F4A261;"></i>
+                <h3>AI-подбор</h3>
+                <p>Не просто отели, а те, где есть микроволновка для детского пюре и розетки на уровне кровати. Ни одно приложение не учитывает такие мелочи.</p>
+            </div>
+            <div class="adv-item" data-aos="fade-right" data-aos-delay="100">
+                <i class="fas fa-heartbeat fa-2x" style="color:#F4A261;"></i>
+                <h3>Здоровье ребёнка</h3>
+                <p>Трекер симптомов, экстренные контакты, ближайшие медцентры. Аналоги просто показывают достопримечательности.</p>
+            </div>
+            <div class="adv-item" data-aos="fade-right" data-aos-delay="200">
+                <i class="fas fa-share-alt fa-2x" style="color:#F4A261;"></i>
+                <h3>Сообщество семей</h3>
+                <p>Реальные отзывы других родителей, лайфхаки и готовые паки маршрутов. Экономия времени на поиск.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Отзывы -->
+<section id="reviews" class="reviews">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">Семейные истории успеха</div>
+        <div class="reviews-grid">
+            <div class="review" data-aos="fade-up">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>«С двойняшками 2 года мы боялись даже выходить из дома. FamilyTrip показал отель с манежами и детским меню, а по дороге развлекал детей играми. Отпуск удался!»</p>
+                <div class="review-author">— Алёна, мама двойняшек</div>
+            </div>
+            <div class="review" data-aos="fade-up" data-aos-delay="100">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>«У сына аутизм, и путешествия были пыткой из-за шума. FamilyTrip нашёл музей с тихими часами и отель с сенсорной комнатой. Сын в восторге, и мы отдохнули.»</p>
+                <div class="review-author">— Дмитрий, отец 10-летнего мальчика</div>
+            </div>
+            <div class="review" data-aos="fade-up" data-aos-delay="200">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                <p>«Приложение спасло, когда у дочери внезапно поднялась температура в чужом городе. Трекер здоровья показал ближайшую круглосуточную аптеку и вызвал врача. Супер!»</p>
+                <div class="review-author">— Мария, мама 5-летней дочери</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">Часто задаваемые вопросы</div>
+        <div class="faq-list" data-aos="fade-up">
+            <div class="faq-item">
+                <div class="faq-question">Подходит ли приложение для детей с РАС, СДВГ, тревожностью? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Да. При создании профиля ребёнка вы можете указать особенности (сенсорные перегрузки, потребность в тишине, фиксированное расписание). FamilyTrip будет фильтровать локации с тихими часами, сенсорными зонами и предсказуемыми маршрутами. Также есть настройки уведомлений (без резких звуков) и визуальное расписание дня.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Что делать, если у ребёнка аллергия на еду или пыльцу? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Вы указываете аллергены в профиле. Приложение предложит рестораны с гипоаллергенным меню, аптеки с антигистаминными и отели без плесени/цветущих растений. Трекер здоровья всегда держит список препаратов под рукой.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Сколько стоит? Есть ли бесплатная версия? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Бесплатно: базовый поиск отелей, чек-листы, 1 маршрут в месяц. Премиум (349 ₽/мес или 2490 ₽/год) — неограниченные маршруты, трекер здоровья, инклюзивные фильтры, детские челленджи, приоритетная поддержка. Первые 14 дней бесплатно. Для семей с детьми-инвалидами — бесплатный доступ по справке.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Работает ли офлайн? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Да, все сохранённые маршруты, чек-листы и трекер здоровья доступны без интернета. Для поиска новых мест и обновлений нужно подключение раз в сутки.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Блок с ценой -->
+<section id="pricing" class="pricing">
+    <div class="container">
+        <div class="price-card" data-aos="flip-up">
+            <h2>Премиум-доступ</h2>
+            <div class="price">349 ₽ <small>/ месяц</small></div>
+            <p style="margin: 20px 0;">Неограниченные маршруты, трекер здоровья, инклюзивные фильтры, игры в дороге, детские челленджи. Семейный тариф (до 5 профилей) — 649 ₽/мес. Первые 14 дней бесплатно.</p>
+            <a href="#" class="btn" id="payButton">Начать бесплатно <i class="fas fa-children"></i></a>
+            <p style="font-size:0.8rem; margin-top:20px;">Отмена в любой момент, без скрытых платежей</p>
+        </div>
+    </div>
+</section>
+
+<!-- Футер -->
+<footer>
+    <div class="container">
+        <div class="footer-links">
+            <a href="#">О компании</a>
+            <a href="#">Политика конфиденциальности</a>
+            <a href="#">Поддержка</a>
+            <a href="app.html" target="_blank">Приложение</a>
+        </div>
+        <p>&copy; 2026 FamilyTrip — путешествуем с детьми легко и с любовью.</p>
+        <p style="margin-top: 10px;"><i class="fas fa-heart" style="color:#F4A261;"></i> Создаём воспоминания на всю жизнь</p>
+    </div>
+</footer>
+
+<!-- Стрелка вверх -->
+<div class="scroll-top" id="scrollTopBtn">
+    <i class="fas fa-arrow-up"></i>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: true, offset: 100 });
+
+    // Бургер-меню
+    const menuIcon = document.getElementById('menuIcon');
+    const navMenu = document.getElementById('navMenu');
+    menuIcon.addEventListener('click', () => navMenu.classList.toggle('active'));
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+        link.addEventListener('click', () => navMenu.classList.remove('active'));
+    });
+
+    // Плавный скролл для якорей
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            if (targetId === '') return;
+            const target = document.getElementById(targetId);
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+
+    // Стрелка вверх
+    const scrollBtn = document.getElementById('scrollTopBtn');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 400) scrollBtn.classList.add('show');
+        else scrollBtn.classList.remove('show');
+    });
+    scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // FAQ аккордеон
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        question.addEventListener('click', () => {
+            const isActive = item.classList.contains('active');
+            faqItems.forEach(i => i.classList.remove('active'));
+            if (!isActive) item.classList.add('active');
+        });
+    });
+    if (faqItems.length) faqItems[0].classList.add('active');
+
+    // Кнопка оплаты (заглушка)
+    const payBtn = document.getElementById('payButton');
+    payBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('Демо-режим. Замените ссылку на реальную страницу оплаты.');
+    });
+</script>
+</body>
+</html>
